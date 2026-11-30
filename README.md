@@ -67,7 +67,7 @@ Start with the [version guide](versions/README.md) for runnable examples and a l
 **Hosting** serves the app files. **Firestore rules** control who can read or write the database. GitHub Actions can publish both with the same repository secret, **FIREBASE_SERVICE_ACCOUNT**. The service account also needs **Firebase Rules Admin** (`roles/firebaserules.admin`) on the Firebase project. Keep the existing key if the role was granted to the account that owns it.
 
 1. Edit `firestore.rules` in Git and review the permission changes in a pull request. Pull requests run tests. They do not deploy.
-2. Merge to `main`. The workflow tests the code, publishes rules when the relevant files changed, then deploys Hosting.
+2. Merge to `main`. The workflow tests the code, publishes rules when the relevant files changed, then deploys Hosting. The CI step uses the Firebase Rules API directly. The local Firebase CLI command can require additional permissions to check project services.
 3. Open Actions and check **Publish Firestore rules** in the deploy job. Test the public leaderboard signed out and confirm that private history requires the owning account. The game tests check the JavaScript, so do a separate check for data permissions.
 
 A rules deployment replaces the active rules for the database. Keep Git as the source of truth and commit any console edits back to the repo before the next deployment. To publish only rules from your computer, use the Firebase CLI command in **Set up Firebase** above.
