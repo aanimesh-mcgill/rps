@@ -34,3 +34,23 @@ A Firebase project administrator must supply a service-account JSON credential a
 The workflow publishes only `public/` to Hosting. Deploy Firestore rules separately using the command above. Check the Actions run for the live URL, then test Google sign-in, a private game save, and one opt-in leaderboard entry.
 
 [Firebase Hosting GitHub integration](https://firebase.google.com/docs/hosting/github-integration)
+
+## Create the Firebase Hosting credential
+
+A service account is a Google Cloud identity for automation. Its JSON key lets GitHub Actions act as that identity. GitHub stores the key in an Actions secret and supplies it to the workflow when needed. The web `firebaseConfig` in the browser does a different job: it identifies the Firebase project.
+
+1. Open [Google Cloud Service Accounts for rpsapp-ccdf1](https://console.cloud.google.com/iam-admin/serviceaccounts?project=rpsapp-ccdf1). Verify the project in the header, then choose **Create service account**.
+2. Name it `github-rps-hosting`. Grant **Firebase Hosting Admin** and **API Keys Viewer** for this static live deployment. Finish account creation.
+3. Open the new account → **Keys → Add key → Create new key → JSON → Create**. Google downloads the credential file. If your organization blocks key creation, ask the administrator for an approved deployment identity.
+4. Open [the repository’s Actions secrets](https://github.com/aanimesh-mcgill/rps/settings/secrets/actions). Choose **New repository secret**. Name it `FIREBASE_SERVICE_ACCOUNT`, paste the entire downloaded JSON into **Secret**, and click **Add secret**. Keep that file out of Git, chat, and shared folders.
+5. Open [Actions](https://github.com/aanimesh-mcgill/rps/actions), choose **Test and deploy to Firebase Hosting**, select **Run workflow** on **main**, then open the run. Verify the test job, the deploy job, and the live URL.
+
+The alternative course path, `npx firebase-tools init hosting:github`, asks you to authorize GitHub, creates a service account and secret, and generates workflow files. Use the manual steps above for this repo’s existing workflow, which expects the exact secret name shown.
+
+## Use an AI coding assistant
+
+Open your repo in an assistant with repository or local workspace access, such as ChatGPT, Claude, or GitHub Copilot. Grant repository-specific access only if the assistant needs to inspect or write files. The project owner handles Google sign-in, approves repository access, and adds the secret directly in GitHub.
+
+Example prompt: “Inspect my repository. Write a GitHub Actions workflow that runs npm ci and npm test on pull requests and deploys only successful main builds to Firebase Hosting. Reference an Actions secret named FIREBASE_SERVICE_ACCOUNT. Show the diff and tell me what to check in the first run.”
+
+If deployment fails, copy only the relevant log lines after removing credentials. Ask the assistant to distinguish a missing secret, an incorrect project ID, and insufficient service-account permission.
