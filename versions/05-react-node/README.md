@@ -1,16 +1,30 @@
-# Campus RPS with React and Node
+# Version 5 · React and Node
 
-Use Node.js 22.12 or later within the 22 release line. Run npm ci.
+React sends `POST /api/round` with `{"player":"rock"}`. Node chooses the other move and returns `{"computer":"paper","result":"losses"}`. The browser displays the reply and keeps the counters.
 
-## Development
+## A. Run on your machine or share on your local network
 
-1. Run npm run api in one terminal to start Node on port 3001.
-2. Run npm run dev in a second terminal and open the Vite address.
-3. Play and reset a round. Open DevTools → Network and inspect POST /api/round.
-4. Stop Node, play again, and check the visible error. Restart Node and try again.
+Install Node.js 22. From this folder run `npm ci`, `npm run build`, and `npm start`. Open http://localhost:3001. For another device on the same network, have it open `http://YOUR_LOCAL_IP:3001`. Use `ipconfig` on Windows or System Settings → Network on macOS to find the address. If it fails, check the host firewall and whether the network isolates devices. Stop Node with Ctrl+C when finished. For development use `npm run api` and `npm run dev` in two terminals and open the Vite URL.
 
-## Test a production build
+## B. Run on Firebase
 
-Run npm test, npm run build, and npm start. Open http://localhost:3001 after stopping the development API to free that port. Node serves both the compiled React files and the round API. A production host for this combined build needs to run Node and its start command. Use npm ci && npm run build for a build step and npm start for the startup step. The host can supply PORT. Smoke-test POST /api/round after deploying. Firebase Hosting alone serves static files. To use it for this version, pair it with a server runtime and route /api/round to that runtime.
+Hosting serves the built React app. Cloud Functions runs the Node logic. The Hosting rewrite forwards `/api/round` to `rpsRound`. On a Blaze project, a Firebase administrator can deploy it from the repo root:
 
-This version focuses on the round and score. Its totals live in React state until reload. The separate Firebase extension in the original reference project covers sign-in, leaderboard, and private game history. The supplied GitHub workflow runs tests and builds React on PRs and main.
+```sh
+npx firebase-tools login
+npx firebase-tools deploy --config firebase.node.json --only functions:rpsRound --project rpsapp-ccdf1
+```
+
+Then in GitHub → Settings → Secrets and variables → Actions → Variables, set `RPS_NODE_HOSTED` to `true` and manually run the Hosting workflow on main. It checks that the function responds before replacing the v5 setup page with the playable React app. When teaching with a different Firebase project, update the project ID and health-check URL in the workflow. Deploy the function again after backend changes.
+
+## File guide
+
+| File | What it does |
+| --- | --- |
+| `index.html`, `src/main.jsx`, `src/game.css` | Browser shell, React interaction, and styles |
+| `game.js` | Shared moves and winner logic |
+| `server.js` | Local HTTP server and shared round handler |
+| `firebase-function.js` | Cloud Function adapter for the same round handler |
+| `vite.config.js` | Local development proxy to port 3001 |
+| `test/server.test.js` | Local unit and HTTP integration tests |
+| `package.json`, `package-lock.json` | Commands, dependencies, and exact dependency versions |

@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "source": "versions/05-react-node",
+    "runtime": "nodejs22",
+    "ignore": [
+      "node_modules",
+      ".git",
+      "dist",
+      "test"
+    ],
+    "codebase": "rps-node"
+  }
+}

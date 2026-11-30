@@ -77,6 +77,17 @@ jobs:
         run: |
           npm install --no-save --package-lock=false google-auth-library@9.15.1
           node scripts/publish-firestore-rules.mjs
+      # The account for Hosting and rules cannot provision a Node runtime.
+      # This option is enabled after a project owner deploys the function once.
+      - name: Stage React and link the deployed Node function
+        if: vars.RPS_NODE_HOSTED == 'true'
+        run: |
+          curl --fail --silent --show-error https://us-central1-rpsapp-ccdf1.cloudfunctions.net/rpsRound
+          npm ci --prefix versions/05-react-node
+          npm run build --prefix versions/05-react-node -- --base ./
+          rm -f public/v5/index.html
+          cp -R versions/05-react-node/dist/. public/v5/
+          node --input-type=module -e 'import fs from "node:fs"; const f = "firebase.json"; const c = JSON.parse(fs.readFileSync(f, "utf8")); (c.hosting.rewrites ??= []).push({ source: "/api/round", function: { functionId: "rpsRound", region: "us-central1" } }); fs.writeFileSync(f, JSON.stringify(c, null, 2));'
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

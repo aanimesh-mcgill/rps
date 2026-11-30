@@ -1,3 +1,6 @@
+/**
+ * Firestore evaluates these rules for each request. Private games require ownership, and guests can read public leaderboard summaries.
+ */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -11,6 +14,7 @@ service cloud.firestore {
         && d.wins + d.losses + d.ties >= 1
         && d.wins + d.losses + d.ties <= 50;
     }
+    // Verify the public summary matches the private game created in the same batch.
     function matchesPrivateGame(gameId, d) {
       let game = getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/games/$(gameId)).data;
       return game.createdAt == request.time

@@ -1,15 +1,21 @@
+/**
+ * Firebase browser entry point. Play and score locally while collecting a list of rounds. Pass finished games to the cloud module when Firebase is configured.
+ */
 import { MOVES, outcome, emptyScore } from './game.js';
 import firebaseConfig from './firebase-config.js';
 
+// Short DOM lookup. Input: an element's id. Return: the element, or null for an unknown id.
 const byId = (id) => document.getElementById(id);
 let score = emptyScore();
 let rounds = [];
 let locked = false;
 
+// Write the current in-memory totals to the page. No database call happens here.
 function renderScore() {
   byId('score').textContent = `${score.wins} wins · ${score.losses} losses · ${score.ties} ties`;
 }
 
+// Listen on the button container. closest() works even if the click starts on text or an image inside a button.
 byId('moves').addEventListener('click', (event) => {
   const button = event.target.closest('button[data-move]');
   if (!button || locked) return;
@@ -38,6 +44,7 @@ byId('reset').addEventListener('click', () => {
   if (!locked) resetGame();
 });
 
+// Render public summary fields as text so aliases cannot become HTML.
 function showLeaderboard(entries) {
   byId('leaderboard-list').replaceChildren(...entries.map(({ alias, wins, losses, ties }) => {
     const item = document.createElement('li');

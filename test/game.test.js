@@ -1,3 +1,6 @@
+/**
+ * Unit tests for the pure game rules. Fixed inputs cover each move pairing without a browser or database.
+ */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { outcome, emptyScore } from '../public/game.js';

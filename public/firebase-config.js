@@ -1,3 +1,6 @@
+/**
+ * Public browser configuration. It selects the Firebase project. Access is controlled by Firebase Authentication and Firestore rules.
+ */
 // Firebase web configuration for the instructor demo.
 const firebaseConfig = {
   apiKey: "AIzaSyBb9AFC32HPFuAm-LdWgLErvPzwAIDzrvI",

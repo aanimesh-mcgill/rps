@@ -1,3 +1,6 @@
+/**
+ * Server integration tests. Use a temporary local port and check both accepted moves and rejected requests.
+ */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';

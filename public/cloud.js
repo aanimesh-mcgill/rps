@@ -1,3 +1,6 @@
+/**
+ * Firestore integration. Reads public leaderboard summaries and lets the signed-in player read and save their own game records.
+ */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js';
 import {
   getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut
@@ -31,6 +34,7 @@ export function connectCloud(config, { getGame, setLocked, resetGame, showLeader
     account.textContent = `Account operation failed (${error.code || 'unknown error'}).`;
   }
 
+  // Turn one private saved game into an expandable list of rounds.
   function renderGame(game) {
     const card = document.createElement('details');
     const summary = document.createElement('summary');
@@ -46,6 +50,7 @@ export function connectCloud(config, { getGame, setLocked, resetGame, showLeader
     return card;
   }
 
+  // Query the signed-in player's path. Ignore delayed replies after the account changes.
   async function loadHistory(uid) {
     const version = ++historyVersion;
     history.replaceChildren();
@@ -115,6 +120,7 @@ export function connectCloud(config, { getGame, setLocked, resetGame, showLeader
       account.textContent = 'Enter a public alias or turn sharing off.';
       return;
     }
+    // Reuse the same document reference when retrying the same game and alias.
     const signature = JSON.stringify([game, alias]);
     const gameRef = pendingSave?.signature === signature
       ? pendingSave.ref : doc(collection(db, 'users', user.uid, 'games'));
@@ -122,6 +128,7 @@ export function connectCloud(config, { getGame, setLocked, resetGame, showLeader
     busy = save.disabled = logout.disabled = true;
     setLocked(true);
     try {
+      // Save the private game and any opted-in public summary together.
       const batch = writeBatch(db);
       batch.set(gameRef, { ...game, createdAt: serverTimestamp() });
       if (alias) {
@@ -144,6 +151,7 @@ export function connectCloud(config, { getGame, setLocked, resetGame, showLeader
 
   const status = byId('leaderboard-status');
   status.textContent = 'Loading leaderboard…';
+  // Listen for changes to the top 25 scores. Stop listening when leaving the page.
   const unsubscribe = onSnapshot(query(collection(db, 'leaderboard'), orderBy('wins', 'desc'), limit(25)), (snapshot) => {
     showLeaderboard(snapshot.docs.map((item) => item.data()));
     status.textContent = snapshot.empty ? 'No scores published yet.' : '';

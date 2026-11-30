@@ -1,17 +1,23 @@
+/**
+ * Browser side of version 5. Send one move as JSON and display the returned computer move and result.
+ */
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MOVES, emptyScore } from '../game.js';
 import './game.css';
 
+// A component receives the current score from App and describes its display in JSX.
 function Scoreboard({ score }) {
   return <p>{score.wins} wins · {score.losses} losses · {score.ties} ties</p>;
 }
 
 function App() {
+  // State holds the score between renders. setScore schedules a new render.
   const [score, setScore] = useState(emptyScore);
   const [status, setStatus] = useState('Pick a move to begin.');
   const [busy, setBusy] = useState(false);
 
+  // Wait for the reply before counting the round. Busy state prevents overlapping UI actions.
   async function play(player) {
     setBusy(true);
     setStatus('Waiting for the server…');
@@ -57,4 +63,5 @@ function App() {
   );
 }
 
+// Mount the application into the root div provided by index.html.
 createRoot(document.getElementById('root')).render(<App />);

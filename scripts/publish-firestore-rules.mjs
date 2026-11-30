@@ -1,3 +1,6 @@
+/**
+ * CI utility. Reads the committed rules, validates their syntax with Firebase, creates a ruleset, and activates it for the default database.
+ */
 import { readFile } from 'node:fs/promises';
 import { GoogleAuth } from 'google-auth-library';
 

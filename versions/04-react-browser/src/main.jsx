@@ -1,15 +1,21 @@
+/**
+ * Browser-only React version. Calculate the round locally and update the score using state.
+ */
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MOVES, emptyScore, outcome } from '../game.js';
 import './game.css';
 
+// A component receives the current score from App and describes its display in JSX.
 function Scoreboard({ score }) {
   return <p>{score.wins} wins · {score.losses} losses · {score.ties} ties</p>;
 }
 
 function App() {
+  // State holds the score between renders. setScore schedules a new render.
   const [score, setScore] = useState(emptyScore);
   const [status, setStatus] = useState('Pick a move to begin.');
+  // Run the rule function in the browser, then update the score state.
   function play(player) {
     const computer = MOVES[Math.floor(Math.random() * MOVES.length)];
     const result = outcome(player, computer);
@@ -41,4 +47,5 @@ function App() {
   );
 }
 
+// Mount the application into the root div provided by index.html.
 createRoot(document.getElementById('root')).render(<App />);

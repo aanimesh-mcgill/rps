@@ -1,3 +1,4 @@
+/* Firebase game layout and responsive styles. These rules affect presentation and do not change game data. */
 * { box-sizing: border-box; }
 body { margin: 0; background: #171822; color: #faf7ed; font: 16px/1.55 system-ui, sans-serif; }
 main.container { max-width: 900px; margin: auto; padding: 2.2rem 1rem; }

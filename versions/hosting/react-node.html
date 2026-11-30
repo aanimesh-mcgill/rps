@@ -1,7 +1,8 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><title>Campus RPS v5 · React and Node</title>
-<h1>Version 5 · React and Node</h1>
-<p>This game needs a running Node process for its round API. This static page is the launch guide.</p>
-<ol><li>Open the <a href="https://github.com/aanimesh-mcgill/rps/tree/main/versions/05-react-node">version 5 source folder</a> and clone the repo.</li><li>From <code>versions/05-react-node</code>, run <code>npm ci</code>.</li><li>Run <code>npm run api</code> in one terminal and <code>npm run dev</code> in another.</li><li>Open the Vite URL printed in your terminal.</li></ol>
-<p><a href="../versions/">Back to all versions</a></p>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RPS v5 · Where Node runs</title><style>body{background:#191b29;color:#fff3df;font:1rem/1.6 system-ui;margin:0}main{max-width:780px;margin:auto;padding:32px 20px}a{color:#ffc778}pre{overflow:auto;background:#272b40;padding:12px}li{margin-bottom:.45em}</style></head><body><main><h1>Version 5 · React and Node</h1><p><a href="https://github.com/aanimesh-mcgill/rps/tree/main/versions/05-react-node">Open the complete source</a> · <a href="../versions/">All versions</a></p><h2>Option A · Run Node on your machine</h2>
+<p>Keep the server running while another person plays. Your browser can use <code>localhost</code>. Another device must use your computer’s local network address.</p>
+<ol><li>Open <code>versions/05-react-node</code> with Node.js 22 installed.</li><li>Run <code>npm ci</code>, then <code>npm run build</code>, then <code>npm start</code>. Node serves both the built page and the API on port 3001.</li><li>On your machine open <code>http://localhost:3001</code>. On another device connected to the same network, open <code>http://YOUR_LOCAL_IP:3001</code>. On Windows find the IPv4 address with <code>ipconfig</code>. On macOS look under System Settings → Network.</li><li>If it fails, check the address, the firewall's local-network permissions, and whether the network isolates devices. Keep this class exercise on the local network. Stop Node with Ctrl+C when finished.</li></ol>
+<h2>Option B · Run Node on Firebase</h2><p>Firebase Hosting serves the built React page. A Hosting rewrite sends <code>/api/round</code> requests to the <code>rpsRound</code> Cloud Function, which runs the game logic in Node and returns JSON.</p>
+<ol><li>Use a Firebase project on the Blaze plan with permission to deploy Cloud Functions.</li><li>From the repository root, sign in using the Firebase CLI and deploy the backend:</li></ol>
+<pre><code>npx firebase-tools login
+npx firebase-tools deploy --config firebase.node.json --only functions:rpsRound --project rpsapp-ccdf1</code></pre>
+<p>In GitHub, set the Actions repository variable <code>RPS_NODE_HOSTED</code> to <code>true</code>. Run the Firebase Hosting workflow on <code>main</code>. It builds the React app, checks the function, and adds the rewrite. Return here and play a round.</p></main></body></html>

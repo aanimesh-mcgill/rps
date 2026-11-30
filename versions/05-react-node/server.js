@@ -1,3 +1,6 @@
+/**
+ * Local Node HTTP server. POST /api/round accepts a JSON move and replies with the result. GET serves compiled React assets.
+ */
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
@@ -7,11 +10,13 @@ import { MOVES, outcome } from './game.js';
 const build = resolve(dirname(fileURLToPath(import.meta.url)), 'dist');
 const contentTypes = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' };
 
+// Send an HTTP status and a JSON body the browser can parse.
 function json(response, status, value) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8' });
   response.end(JSON.stringify(value));
 }
 
+// The random parameter defaults to Math.random. Tests can provide a fixed value.
 export function playRound(player, random = Math.random) {
   if (!MOVES.includes(player)) throw new RangeError('Choose rock, paper, or scissors');
   const computer = MOVES[Math.floor(random() * MOVES.length)];
@@ -26,6 +31,7 @@ export function createApp() {
         response.setHeader('Allow', 'POST');
         return json(response, 405, { error: 'Use POST' });
       }
+      // Gather the request body in chunks. Reject bodies larger than 1 KiB.
       let raw = '';
       try {
         for await (const chunk of request) {
@@ -40,6 +46,7 @@ export function createApp() {
     }
 
     if (request.method !== 'GET') return json(response, 405, { error: 'Use GET' });
+    // Resolve the asset path and constrain it to the compiled output directory.
     const file = resolve(build, '.' + (pathname === '/' ? '/index.html' : pathname));
     if (!file.startsWith(build + sep) || !contentTypes[extname(file)]) {
       return json(response, 404, { error: 'Not found' });

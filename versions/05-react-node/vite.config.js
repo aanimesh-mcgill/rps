@@ -1,3 +1,6 @@
+/**
+ * Development proxy. The React screen runs on Vite. /api calls are forwarded to the local Node server on port 3001.
+ */
 import { defineConfig } from 'vite';
 
 export default defineConfig({

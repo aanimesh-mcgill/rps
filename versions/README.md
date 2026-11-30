@@ -1,5 +1,7 @@
 # RPS versions
 
+[Architecture diagrams for all six versions](https://rpsapp-ccdf1.web.app/versions/) · [Version 5 local, shared-network, and Firebase setup](https://rpsapp-ccdf1.web.app/v5/)
+
 [Illustrated version guide](https://rpsapp-ccdf1.web.app/versions/) · [Image-button example](https://rpsapp-ccdf1.web.app/v1/images.html)
 
 | Version | Flow | Benefit | Trade-off |
@@ -51,3 +53,13 @@ findById("score").textContent = "1 win";
 ## Why split app.js and game.js?
 
 `game.js` answers questions like “Does paper beat rock?” and can run in a unit test without a browser. `app.js` listens to clicks, calls the rules, updates the counters, and shows the result. React and Node reuse the rules. A small project can start with a single script, as versions 01 and 02 do.
+
+
+## How to read the files
+
+- An HTML file sets up inputs (buttons) and output elements (the result and score). CSS controls how those elements look. The three PNGs in v1 are visual labels for moves.
+- Classic `app.js` handles clicks and updates output. Module versions factor the decision into `game.js`, which takes two moves and returns the result. React entry points render the UI from state.
+- The v5 server takes a move in a JSON request and returns a computer move and result. Its Vite configuration forwards requests during local development. The Firebase function adapter does the same job in the cloud.
+- The v6 web configuration points the browser at Firebase. The cloud module saves and reads game data. `leaderboard.json` contains example rows for disconnected mode. `firestore.rules` controls access to every database path.
+- `package.json` defines commands and dependency ranges. `package-lock.json` records the exact dependency tree. `firebase.json` configures Hosting and Firestore Rules, and `firebase.node.json` selects the Node function source. These JSON files use a format that does not support comments.
+- The GitHub workflow builds and deploys the numbered pages. The Rules publishing script activates the checked-in access rules. Test files check inputs against expected results.

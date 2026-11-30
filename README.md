@@ -71,3 +71,6 @@ Start with the [version guide](versions/README.md) for runnable examples and a l
 3. Open Actions and check **Publish Firestore rules** in the deploy job. Test the public leaderboard signed out and confirm that private history requires the owning account. The game tests check the JavaScript, so do a separate check for data permissions.
 
 A rules deployment replaces the active rules for the database. Keep Git as the source of truth and commit any console edits back to the repo before the next deployment. To publish only rules from your computer, use the Firebase CLI command in **Set up Firebase** above.
+
+
+The [version 5 guide](versions/05-react-node/README.md) covers local Node, access from another device on the same network, and deploying the Node backend to Firebase Cloud Functions.
