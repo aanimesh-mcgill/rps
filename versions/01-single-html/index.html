@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus RPS · Plain JavaScript</title>
+  <title>RPS v1 · Conditions</title>
   <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #171822; color: #faf7ed; font: 16px/1.55 system-ui, sans-serif; }
@@ -11,7 +11,7 @@ main.container { max-width: 900px; margin: auto; padding: 2.2rem 1rem; }
 .kicker { color: #f8bf69; letter-spacing: .15em; font-size: .72rem; font-weight: 800; margin-bottom: .35rem; }
 h1 { font-size: clamp(2rem, 6vw, 3.3rem); margin: 0; letter-spacing: -.05em; }
 h2 { font-size: 1.2rem; margin-top: 0; }
-.arena { background: #222432; border: 1px solid #414355; padding: 1.25rem; border-radius: 1rem; }
+.arena { overflow-wrap:anywhere; background: #222432; border: 1px solid #414355; padding: 1.25rem; border-radius: 1rem; }
 #moves { display: flex; flex-wrap: wrap; gap: .5rem; }
 #result { margin: 1rem 0 .5rem; }
 #score { margin-left: .5rem; }
@@ -20,7 +20,9 @@ button { cursor: pointer; }
 button:disabled { cursor: default; }
 button { padding:.55rem .85rem; border-radius:.5rem; border:1px solid #f8bf69; background:#f8bf69; color:#24202a; font:inherit; }
 button:disabled { opacity:.65; }
-  </style>
+  pre { overflow-x:auto; }
+a { color:#ffcd77; }
+</style>
 </head>
 <body>
   <main class="container">
@@ -36,7 +38,29 @@ button:disabled { opacity:.65; }
       <p><strong>Score</strong> <span id="score">0 wins · 0 losses · 0 ties</span></p>
       <button type="button" onclick="reset()">Reset score</button>
     </section>
-  </main>
+  <section class="arena">
+  <h2>How the game decides who wins</h2>
+  <p>Each click plays one round. Start by checking whether both moves match. If they do, add a tie. Otherwise, check the three winning pairs. If one matches, add a win. If neither test matches, add a loss.</p>
+  <pre><code>if (player === computer) {
+  ties += 1;
+} else if (playerBeatsComputer) {
+  wins += 1;
+} else {
+  losses += 1;
+}</code></pre>
+  <p><code>playerBeatsComputer</code> stands for the three winning pairs joined by <code>||</code>, which means “or.” The game uses <code>&amp;&amp;</code> to require both moves in a pair. Try predicting the branch for rock vs. scissors, then scissors vs. scissors.</p>
+  <details><summary>Show answers</summary><p>Rock vs. scissors reaches <code>else if</code> and adds one win. Scissors vs. scissors matches the first <code>if</code> and adds one tie. Only one branch runs.</p></details>
+  <h2>Find the score on the page</h2>
+  <p>Start with the direct call. The helper does the same lookup and keeps repeated calls shorter.</p>
+  <pre><code>document.getElementById("score").textContent = "1 win";
+
+function byId(id) {
+  return document.getElementById(id);
+}
+byId("score").textContent = "1 win";</code></pre>
+  <p><a href="./">Direct-call version</a> · <a href="helper.html">Named-helper version</a> · <a href="https://github.com/aanimesh-mcgill/rps/tree/main/versions/01-single-html">See both complete files</a></p>
+</section>
+</main>
   <script>
 let wins = 0;
 let losses = 0;

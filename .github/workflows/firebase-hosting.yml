@@ -36,6 +36,21 @@ jobs:
             echo "::error::Add the FIREBASE_SERVICE_ACCOUNT repository secret for project rpsapp-ccdf1, then rerun this workflow."
             exit 1
           fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and stage numbered versions
+        run: |
+          npm ci --prefix versions/04-react-browser
+          npm run build --prefix versions/04-react-browser -- --base ./
+          mkdir -p public/v1 public/v2 public/v3 public/v4 public/v5 public/v6 public/versions
+          cp versions/01-single-html/*.html public/v1/
+          cp versions/02-classic-script/* public/v2/
+          cp versions/03-browser-modules/* public/v3/
+          cp -R versions/04-react-browser/dist/. public/v4/
+          cp versions/hosting/react-node.html public/v5/index.html
+          cp public/*.html public/*.js public/*.css public/*.json public/v6/
+          cp versions/hosting/index.html public/versions/index.html
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

@@ -10,6 +10,10 @@ Open each folder as a separate project. Build the same idea one step at a time.
 | [04 React in the browser](04-react-browser/) | Browser. React displays the state and calls the rules locally. | With Node.js 22.12+, run `npm ci` and `npm run dev` in the folder. |
 | [05 React and Node](05-react-node/) | Node server. React sends the move over HTTP and displays the response. | Run `npm ci`, then `npm run api` and `npm run dev` in two terminals. Open the Vite URL. |
 
+Hosted versions: [directory](https://rpsapp-ccdf1.web.app/versions/), [v1](https://rpsapp-ccdf1.web.app/v1/), [v2](https://rpsapp-ccdf1.web.app/v2/), [v3](https://rpsapp-ccdf1.web.app/v3/), [v4](https://rpsapp-ccdf1.web.app/v4/), [v5 setup](https://rpsapp-ccdf1.web.app/v5/), and [v6](https://rpsapp-ccdf1.web.app/v6/).
+
+Version 1 is a single-player game. It keeps the counters while the page is open. Reloading clears them. The same folder contains `index.html` with direct DOM calls and `helper.html` with the named helper. Both teach the `if` / `else if` / `else` decision.
+
 The [Firebase demo](../public/) is the browser-module version extended with sign-in, game history, and the leaderboard.
 
 ## Three ways to find an HTML element
