@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function validTotals(d) {
+      return d.wins is int && d.wins >= 0
+        && d.losses is int && d.losses >= 0
+        && d.ties is int && d.ties >= 0
+        && d.wins + d.losses + d.ties >= 1
+        && d.wins + d.losses + d.ties <= 50;
+    }
+    function matchesPrivateGame(gameId, d) {
+      let game = getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/games/$(gameId)).data;
+      return game.createdAt == request.time
+        && d.wins == game.wins && d.losses == game.losses && d.ties == game.ties;
+    }
+    match /users/{uid}/games/{gameId} {
+      allow read: if owns(uid);
+      allow create: if owns(uid)
+        && request.resource.data.keys().hasOnly(['wins', 'losses', 'ties', 'rounds', 'createdAt'])
+        && validTotals(request.resource.data)
+        && request.resource.data.rounds is list
+        && request.resource.data.rounds.size() == request.resource.data.wins + request.resource.data.losses + request.resource.data.ties
+        && request.resource.data.createdAt == request.time;
+    }
+    match /leaderboard/{gameId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['alias', 'wins', 'losses', 'ties', 'createdAt'])
+        && request.resource.data.alias is string
+        && request.resource.data.alias.size() > 0 && request.resource.data.alias.size() <= 24
+        && validTotals(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && matchesPrivateGame(gameId, request.resource.data);
+    }
+  }
+}

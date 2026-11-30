@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus RPS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="game.css">
+<main class="container">
+  <header><p class="kicker">CAMPUS ARCADE</p><h1>Rock Paper Scissors</h1><p>Pick a move. The computer picks one too.</p></header>
+  <section class="arena" aria-labelledby="play-title">
+    <h2 id="play-title">Play a round</h2>
+    <div id="moves" class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-warning" data-move="rock">Rock</button>
+      <button type="button" class="btn btn-warning" data-move="paper">Paper</button>
+      <button type="button" class="btn btn-warning" data-move="scissors">Scissors</button>
+    </div>
+    <p id="result" role="status">Ready when you are.</p>
+    <p><strong>Score</strong> <span id="score">0 wins · 0 losses · 0 ties</span></p>
+    <button type="button" id="reset" class="btn btn-outline-light">Reset score</button>
+  </section>
+  <div class="row g-3 panels">
+    <section class="col-md-6"><div class="arena h-100">
+      <h2>Public leaderboard</h2>
+      <p>Top games by wins. Games are up to 50 rounds.</p>
+      <p id="leaderboard-status" role="status"></p>
+      <ol id="leaderboard-list"></ol>
+    </div></section>
+    <section class="col-md-6"><div class="arena h-100">
+      <h2>My games</h2>
+      <p id="account" role="status"></p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button id="signin" class="btn btn-warning" disabled>Sign in with Google</button>
+        <button id="signout" class="btn btn-outline-light" hidden>Sign out</button>
+      </div>
+      <form id="save-form" hidden>
+        <p><label><input type="checkbox" id="publish"> Share the score on the public leaderboard</label></p>
+        <p id="alias-field" hidden><label>Public alias <input id="alias" maxlength="24" autocomplete="off"></label></p>
+        <button id="save" class="btn btn-warning" type="submit">Save and finish game</button>
+      </form>
+      <p id="history-status" role="status"></p>
+      <div id="history"></div>
+    </div></section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</html>
