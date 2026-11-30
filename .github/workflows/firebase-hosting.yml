@@ -28,6 +28,19 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check whether Firestore rules need publishing
+        id: rules
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] ||
+             ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null ||
+             ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- firestore.rules firebase.json .github/workflows/firebase-hosting.yml; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Check deployment credentials
         env:
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
@@ -52,6 +65,14 @@ jobs:
           cp versions/hosting/react-node.html public/v5/index.html
           cp public/*.html public/*.js public/*.css public/*.json public/v6/
           cp versions/hosting/index.html public/versions/index.html
+      - name: Authenticate to Google Cloud for Firestore rules
+        if: steps.rules.outputs.publish == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Publish Firestore rules
+        if: steps.rules.outputs.publish == 'true'
+        run: npx --yes firebase-tools deploy --only firestore:rules --project rpsapp-ccdf1 --non-interactive
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

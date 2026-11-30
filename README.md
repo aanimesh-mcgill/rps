@@ -31,7 +31,7 @@ Pull requests run the game tests. A push to `main` runs the same tests and deplo
 
 A Firebase project administrator must supply a service-account JSON credential authorized to deploy **Firebase Hosting** in `rpsapp-ccdf1`. In this GitHub repository, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `FIREBASE_SERVICE_ACCOUNT` and paste the JSON there. Keep the JSON out of Git and chat. Then run **Test and deploy to Firebase Hosting** on `main`.
 
-The workflow publishes only `public/` to Hosting. Deploy Firestore rules separately using the command above. Check the Actions run for the live URL, then test Google sign-in, a private game save, and one opt-in leaderboard entry.
+The workflow publishes `public/` to Hosting. It also publishes Firestore rules on a push to `main` that changes `firestore.rules`, `firebase.json`, or the deployment workflow. A manual run on `main` publishes both. The rules step runs before the Hosting upload, so an error publishing rules stops that release. Check the Actions run for the live URL, then test Google sign-in, a private game save, and one opt-in leaderboard entry.
 
 [Firebase Hosting GitHub integration](https://firebase.google.com/docs/hosting/github-integration)
 
@@ -60,3 +60,14 @@ After adding or rotating the deployment secret, run the workflow manually on `ma
 ## Compare different implementations
 
 Start with the [version guide](versions/README.md) for runnable examples and a line-by-line explanation of the DOM lookup and module split.
+
+
+## Publish Firestore rules automatically
+
+**Hosting** serves the app files. **Firestore rules** control who can read or write the database. GitHub Actions can publish both with the same repository secret, **FIREBASE_SERVICE_ACCOUNT**. The service account also needs **Firebase Rules Admin** (`roles/firebaserules.admin`) on the Firebase project. Keep the existing key if the role was granted to the account that owns it.
+
+1. Edit `firestore.rules` in Git and review the permission changes in a pull request. Pull requests run tests. They do not deploy.
+2. Merge to `main`. The workflow tests the code, publishes rules when the relevant files changed, then deploys Hosting.
+3. Open Actions and check **Publish Firestore rules** in the deploy job. Test the public leaderboard signed out and confirm that private history requires the owning account. The game tests check the JavaScript, so do a separate check for data permissions.
+
+A rules deployment replaces the active rules for the database. Keep Git as the source of truth and commit any console edits back to the repo before the next deployment. To publish only rules from your computer, use the Firebase CLI command in **Set up Firebase** above.
