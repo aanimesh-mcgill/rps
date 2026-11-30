@@ -54,3 +54,5 @@ Open your repo in an assistant with repository or local workspace access, such a
 Example prompt: “Inspect my repository. Write a GitHub Actions workflow that runs npm ci and npm test on pull requests and deploys only successful main builds to Firebase Hosting. Reference an Actions secret named FIREBASE_SERVICE_ACCOUNT. Show the diff and tell me what to check in the first run.”
 
 If deployment fails, copy only the relevant log lines after removing credentials. Ask the assistant to distinguish a missing secret, an incorrect project ID, and insufficient service-account permission.
+
+After adding or rotating the deployment secret, run the workflow manually on `main` or push a commit to `main`. Saving a secret does not start a run. In the workflow summary, open the deploy job to find the Firebase Hosting URL.
