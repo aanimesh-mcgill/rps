@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus RPS · Plain JavaScript</title>
+  <style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #171822; color: #faf7ed; font: 16px/1.55 system-ui, sans-serif; }
+main.container { max-width: 900px; margin: auto; padding: 2.2rem 1rem; }
+.kicker { color: #f8bf69; letter-spacing: .15em; font-size: .72rem; font-weight: 800; margin-bottom: .35rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.3rem); margin: 0; letter-spacing: -.05em; }
+h2 { font-size: 1.2rem; margin-top: 0; }
+.arena { background: #222432; border: 1px solid #414355; padding: 1.25rem; border-radius: 1rem; }
+#moves { display: flex; flex-wrap: wrap; gap: .5rem; }
+#result { margin: 1rem 0 .5rem; }
+#score { margin-left: .5rem; }
+.panels { margin-top: .4rem; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button { padding:.55rem .85rem; border-radius:.5rem; border:1px solid #f8bf69; background:#f8bf69; color:#24202a; font:inherit; }
+button:disabled { opacity:.65; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Rock Paper Scissors</h1>
+    <section class="arena" aria-labelledby="play-title">
+      <h2 id="play-title">Play a round</h2>
+      <div id="moves">
+        <button type="button" onclick="play('rock')" >Rock</button>
+        <button type="button" onclick="play('paper')" >Paper</button>
+        <button type="button" onclick="play('scissors')" >Scissors</button>
+      </div>
+      <p id="result" role="status">Ready when you are.</p>
+      <p><strong>Score</strong> <span id="score">0 wins · 0 losses · 0 ties</span></p>
+      <button type="button" onclick="reset()">Reset score</button>
+    </section>
+  </main>
+  <script>
+let wins = 0;
+let losses = 0;
+let ties = 0;
+
+function play(player) {
+  const moves = ["rock", "paper", "scissors"];
+  const computer = moves[Math.floor(Math.random() * moves.length)];
+  let message;
+
+  if (player === computer) {
+    ties += 1;
+    message = "Tie.";
+  } else if (
+    (player === "rock" && computer === "scissors") ||
+    (player === "paper" && computer === "rock") ||
+    (player === "scissors" && computer === "paper")
+  ) {
+    wins += 1;
+    message = "You win!";
+  } else {
+    losses += 1;
+    message = "Computer wins.";
+  }
+
+  document.getElementById("result").textContent =
+    "You chose " + player + ". Computer chose " + computer + ". " + message;
+  showScore();
+}
+
+function showScore() {
+  document.getElementById("score").textContent =
+    wins + " wins · " + losses + " losses · " + ties + " ties";
+}
+
+function reset() {
+  wins = 0;
+  losses = 0;
+  ties = 0;
+  document.getElementById("result").textContent = "Ready for a new game.";
+  showScore();
+}
+  </script>
+</body>
+</html>

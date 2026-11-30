@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus RPS · Plain JavaScript</title>
+  <link rel="stylesheet" href="game.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Rock Paper Scissors</h1>
+    <section class="arena" aria-labelledby="play-title">
+      <h2 id="play-title">Play a round</h2>
+      <div id="moves">
+        <button type="button" data-move="rock">Rock</button>
+        <button type="button" data-move="paper">Paper</button>
+        <button type="button" data-move="scissors">Scissors</button>
+      </div>
+      <p id="result" role="status">Ready when you are.</p>
+      <p><strong>Score</strong> <span id="score">0 wins · 0 losses · 0 ties</span></p>
+      <button type="button" id="reset">Reset score</button>
+    </section>
+  </main>
+</body>
+</html>

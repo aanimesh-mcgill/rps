@@ -56,3 +56,7 @@ Example prompt: “Inspect my repository. Write a GitHub Actions workflow that r
 If deployment fails, copy only the relevant log lines after removing credentials. Ask the assistant to distinguish a missing secret, an incorrect project ID, and insufficient service-account permission.
 
 After adding or rotating the deployment secret, run the workflow manually on `main` or push a commit to `main`. Saving a secret does not start a run. In the workflow summary, open the deploy job to find the Firebase Hosting URL.
+
+## Compare different implementations
+
+Start with the [version guide](versions/README.md) for runnable examples and a line-by-line explanation of the DOM lookup and module split.
