@@ -1,8 +1,11 @@
 import { readFile } from 'node:fs/promises';
+import { GoogleAuth } from 'google-auth-library';
 
 const projectId = process.env.FIREBASE_PROJECT_ID;
-const token = process.env.FIREBASE_RULES_ACCESS_TOKEN;
-if (!projectId || !token) throw new Error('Firebase project ID and access token are required.');
+if (!projectId) throw new Error('Firebase project ID is required.');
+const auth = new GoogleAuth({ scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
+const token = await auth.getAccessToken();
+if (!token) throw new Error('Could not authenticate the Firebase service account.');
 
 const project = 'projects/' + projectId;
 const release = project + '/releases/cloud.firestore';
