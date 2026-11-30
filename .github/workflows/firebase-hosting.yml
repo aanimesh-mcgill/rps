@@ -45,6 +45,7 @@ jobs:
           npm run build --prefix versions/04-react-browser -- --base ./
           mkdir -p public/v1 public/v2 public/v3 public/v4 public/v5 public/v6 public/versions
           cp versions/01-single-html/*.html public/v1/
+          cp -R versions/01-single-html/images public/v1/
           cp versions/02-classic-script/* public/v2/
           cp versions/03-browser-modules/* public/v3/
           cp -R versions/04-react-browser/dist/. public/v4/

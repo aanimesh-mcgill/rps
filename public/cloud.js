@@ -149,7 +149,9 @@ export function connectCloud(config, { getGame, setLocked, resetGame, showLeader
     status.textContent = snapshot.empty ? 'No scores published yet.' : '';
   }, (error) => {
     console.error(error);
-    status.textContent = 'Could not load the leaderboard.';
+    status.textContent = error.code === 'permission-denied'
+      ? 'The leaderboard is unavailable because Firestore denied access.'
+      : 'The leaderboard is temporarily unavailable. Try refreshing the page.';
   });
   window.addEventListener('pagehide', (event) => {
     if (!event.persisted) unsubscribe();

@@ -1,5 +1,16 @@
 # RPS versions
 
+[Illustrated version guide](https://rpsapp-ccdf1.web.app/versions/) · [Image-button example](https://rpsapp-ccdf1.web.app/v1/images.html)
+
+| Version | Flow | Benefit | Trade-off |
+| --- | --- | --- | --- |
+| [One HTML file](https://rpsapp-ccdf1.web.app/v1/) | Button → onclick → if / else if / else → score | Opens directly in the browser. | HTML and behavior get harder to scan in a large file. |
+| [Classic JavaScript](https://rpsapp-ccdf1.web.app/v2/) | Button → app.js listener → rules → score | The markup is easier to read. | UI and rules still share a script. |
+| [Browser modules](https://rpsapp-ccdf1.web.app/v3/) | Button → app.js → game.js → result | Reuse and test rules on their own. | Requires imports and a local HTTP server. |
+| [React in the browser](https://rpsapp-ccdf1.web.app/v4/) | Button → local rules → setScore → React renders | Keeps several parts of the screen in sync. | Adds JSX, packages, and a build step. |
+| [React + Node](https://rpsapp-ccdf1.web.app/v5/) | React → HTTP request → Node → JSON reply | A server can decide rounds for multiple clients. | Requires a running Node process. Requests can fail. |
+| [Firebase game](https://rpsapp-ccdf1.web.app/v6/) | Browser → Google sign-in → Firestore → history and leaderboard | Saved games survive reload. | Requires Firebase setup and access rules. |
+
 Open each folder as a separate project. Build the same idea one step at a time.
 
 | Version | Where the round is decided | How to run |
